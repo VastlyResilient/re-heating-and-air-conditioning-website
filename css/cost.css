@@ -1,0 +1,53 @@
+/* Cost & payment (/cost-and-payment/). Loaded after site.css and service.css (the opening is the service pages' own:
+   .sv-open, .crumb, .sv-h1, .sv-value). Nothing here is a card, a pill or a box: hairlines, small orange squares, and
+   words on a picture's own fade or on the site's dark panel. */
+
+/* the crumb's "Home" is a short word: keep it a 44px target */
+.crumb a{min-width:44px}
+
+/* ---------- 1 · opening: the two things that are known, as hairline rows under Call and Book ---------- */
+.cp-facts{margin-top:24px;max-width:31em;border-bottom:1px solid rgba(20,17,15,.24)}
+.cp-facts > div{border-top:1px solid rgba(20,17,15,.24);padding:11px 0 12px}
+.cp-facts dt{font-family:"Inter",sans-serif;font-weight:400;font-size:13px;line-height:1.4;letter-spacing:.01em;opacity:.78;display:flex;align-items:center;gap:9px}
+.cp-facts dt::before{content:"";width:7px;height:7px;background:var(--orange);flex:none}
+.cp-facts dd{font-family:"Inter",sans-serif;font-weight:300;font-size:17px;line-height:1.45;margin-top:3px}
+@media (min-width:480px){
+  .cp-facts > div{display:grid;grid:auto / 132px 1fr;column-gap:16px;align-items:baseline}
+  .cp-facts dd{margin-top:0}
+}
+@media (min-width:1024px){
+  .cp-facts{margin-top:30px}
+  .cp-facts dd{font-size:clamp(16px,1.25vw,18px)}
+}
+
+/* ---------- 2 · customers on the bill: one long quote with its plain note, then two short ones side by side ---------- */
+.cp-said{padding:clamp(72px,8vw,112px) 0 clamp(64px,7vw,100px)}
+.cp-said .quote{margin-top:clamp(18px,2vw,28px)}
+.cp-note{display:flex;align-items:baseline;gap:10px;font-family:"Inter",sans-serif;font-weight:400;font-size:clamp(15px,1.15vw,17px);line-height:1.5;color:rgba(255,255,255,.74);margin-top:clamp(18px,2vw,26px);max-width:36em}
+.cp-note::before{content:"";width:7px;height:7px;background:var(--orange);flex:none;transform:translateY(-2px)}
+.cp-pair{margin-top:clamp(36px,4.4vw,60px)}
+.cp-said .cp-short{margin-top:0;border-top:1px solid var(--rule-dark);padding:clamp(20px,2.2vw,28px) 0}
+.cp-short blockquote{font-size:clamp(18px,1.55vw,23px)}
+@media (min-width:768px){
+  .cp-pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule-dark)}
+  .cp-said .cp-short{border-top:0;padding:clamp(20px,2.2vw,28px) clamp(16px,2.4vw,36px) 0 0}
+  .cp-said .cp-short + .cp-short{border-left:1px solid var(--rule-dark);padding-left:clamp(16px,2.4vw,36px);padding-right:0}
+}
+
+/* ---------- 3 · what to ask on the call: a full-bleed basement; the questions sit on the wall's own light ---------- */
+.cp-ask{background:var(--tone)}
+.cp-ask .scene-text{padding-bottom:8px}
+.cp-ask .scene-media img{object-position:80% 62%}
+.cp-ask .scene-media::before{background:linear-gradient(to bottom,var(--tone),rgba(var(--tone-rgb),.86) 30%,rgba(var(--tone-rgb),0))}
+.cp-qs{margin-top:clamp(22px,2.6vw,36px);border-bottom:1px solid rgba(20,17,15,.24);max-width:34em}
+.cp-qs li{display:grid;grid:auto / 34px 1fr;align-items:baseline;border-top:1px solid rgba(20,17,15,.24);padding:14px 0;font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(18px,1.6vw,23px);line-height:1.35;letter-spacing:-.01em}
+.cp-qs li span{font-weight:300;opacity:.62;font-variant-numeric:tabular-nums}
+.cp-call{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cp-call img{width:52px;height:52px;object-fit:contain;flex:none}
+.cp-call .more{margin-top:0;font-size:16px}
+@media (min-width:1024px){
+  .cp-ask{min-height:clamp(660px,90svh,880px);align-items:center}
+  .cp-ask .scene-text{width:calc(var(--g) + 44vw);max-width:760px;padding-top:clamp(72px,8vw,104px);padding-bottom:clamp(64px,7vw,96px)}
+  .cp-ask .scene-media img{object-position:50% 50%}
+  .cp-ask .scene-media::before{background:linear-gradient(to right,rgba(var(--tone-rgb),.97) 0%,rgba(var(--tone-rgb),.93) 30%,rgba(var(--tone-rgb),.62) 46%,rgba(var(--tone-rgb),0) 64%)}
+}

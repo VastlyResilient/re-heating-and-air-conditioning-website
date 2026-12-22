@@ -1,0 +1,139 @@
+/* Service pages (/services/<slug>/). One stylesheet for all seven: nothing here names a service.
+   Each page's tones and picture positions arrive as CSS variables set by the build from the service's content object. */
+
+/* ---------- 1 · opening: the service's own scene, words on the picture's fade ---------- */
+.sv-open{position:relative;overflow:hidden;background:var(--tone,#efe9df);display:flex;flex-direction:column;min-height:100svh}
+.sv-open-text{position:relative;z-index:2;padding:calc(var(--nav) + 26px) var(--g) 0;color:#000;animation:openIn .7s var(--ease) .15s both}
+@keyframes openIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.crumb{display:flex;align-items:center;gap:8px;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:14px;line-height:1.5;letter-spacing:.02em;margin:0 0 6px -2px}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;text-decoration:underline;text-decoration-color:rgba(0,0,0,.3);text-underline-offset:4px;opacity:.72}
+.crumb span{opacity:.72}
+.crumb i{width:7px;height:7px;background:var(--orange);flex:none}
+.sv-h1{font-family:"Roboto Condensed",sans-serif;font-weight:900;letter-spacing:-.015em;line-height:.98;font-size:clamp(38px,10.6vw,56px);text-wrap:balance;max-width:13em}
+.sv-value{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(17px,1.5vw,22px);line-height:1.45;margin-top:16px;max-width:30em}
+.sv-open .btns{margin-top:20px}
+.sv-open-media{position:relative;flex:1 1 auto;min-height:max(250px,34svh);margin-top:6px}
+.sv-open-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos-phone,50% 50%);animation:openPic 1.4s var(--ease) both}
+@keyframes openPic{from{transform:scale(1.05)}to{transform:scale(1)}}
+.sv-open-media::before{content:"";position:absolute;z-index:1;left:0;right:0;top:-1px;height:46%;background:linear-gradient(to bottom,var(--tone,#efe9df),rgba(var(--tone-rgb,239,233,223),.86) 30%,rgba(var(--tone-rgb,239,233,223),0));pointer-events:none}
+@media (max-width:639px){.sv-open .btn{height:50px;padding:0 14px;font-size:14px;flex:1 1 auto}}
+@media (min-width:1024px){
+  .sv-open{flex-direction:row;align-items:center;min-height:min(100svh,920px)}
+  .sv-open-text{width:calc(var(--g) + 50vw);max-width:860px;padding:calc(var(--nav) + 40px) var(--g) clamp(40px,8svh,80px)}
+  .sv-open-media{position:absolute;inset:0;min-height:0;margin:0}
+  .sv-open-media img{object-position:var(--pos,50% 50%)}
+  .sv-open-media::before{top:0;height:100%;background:radial-gradient(62% 84% at 20% 56%,rgba(var(--tone-rgb,247,243,236),.9),rgba(var(--tone-rgb,247,243,236),.58) 45%,rgba(var(--tone-rgb,247,243,236),0) 76%)}
+  .sv-open.right{justify-content:flex-end}
+  .sv-open.right .sv-open-media::before{background:radial-gradient(62% 84% at 80% 56%,rgba(var(--tone-rgb,247,243,236),.9),rgba(var(--tone-rgb,247,243,236),.58) 45%,rgba(var(--tone-rgb,247,243,236),0) 76%)}
+  .sv-h1{font-size:clamp(46px,4.7vw,74px)}
+  .crumb{margin-bottom:10px}
+}
+
+/* ---------- 2 · what it covers / signs you need it: two plain columns of hairline rows ---------- */
+.sv-lists{background:var(--paper);padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,112px)}
+.sv-cols{max-width:1200px;margin:clamp(32px,4vw,60px) auto 0}
+.sv-col + .sv-col{margin-top:40px}
+.rows{margin-top:14px}
+.rows li{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--rule);padding:14px 0;font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(17px,1.45vw,21px);line-height:1.4}
+.rows li:first-child{border-top:0;padding-top:4px}
+.rows li::before{content:"";width:7px;height:7px;background:var(--orange);flex:none;transform:translateY(-2px)}
+@media (min-width:768px){
+  .sv-cols{display:flex;gap:6%;align-items:flex-start}
+  .sv-col{flex:1}
+  .sv-col + .sv-col{margin-top:0}
+}
+
+/* ---------- 3 · inside: the unit, with leader-line labels. The only place equipment is explained. ----------
+   Desktop: the picture stands in the middle; names sit on the page tone either side; a thin line runs from each name to its part.
+   Below 1280px: the names become a list under the picture; each has a square mark that matches a mark on the picture. */
+.sv-inside{background:var(--tone,#dcdad5);padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,112px);--side:21%}
+.pt-stage{position:relative;max-width:1320px;margin:clamp(28px,3.6vw,52px) auto 0}
+/* on phones the picture is shown closer (--zoom) so the marks have room; the canvas keeps every mark on its part */
+.sv-inside{--zoom:var(--zoom-phone,1.45)}
+@media (min-width:640px){.sv-inside{--zoom:1}}
+.pt-pic{position:relative;aspect-ratio:calc(var(--ratio,1.7778) / var(--zoom));border-radius:12px;overflow:hidden;background:#cfcdc7}
+.pt-canvas{position:absolute;top:0;bottom:0;width:calc(var(--zoom) * 100%);left:calc((var(--zoom) - 1) * var(--fx,.5) * -100%)}
+.pt-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pt-lines{position:absolute;inset:0;width:100%;height:100%;display:none;overflow:visible}
+.pt-lines path{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:miter}
+.pt-lines path.sh{stroke:rgba(10,10,10,.38);stroke-width:3.5}
+.pt-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--orange);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(10,10,10,.3);transition:transform .35s var(--ease),opacity .35s}
+.pts{margin-top:20px;border-bottom:1px solid var(--rule)}
+.pt{border-top:1px solid var(--rule)}
+.pt button{display:grid;grid:auto / 22px 1fr;align-items:baseline;width:100%;min-height:44px;margin:0;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pt i{width:10px;height:10px;background:var(--orange);box-shadow:0 0 0 1.5px #fff;transition:transform .35s var(--ease)}
+.pt b{font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em;line-height:1.1}
+.pt span{grid-column:2;display:block;font-family:"Inter",sans-serif;font-weight:300;font-size:16px;line-height:1.45;margin-top:5px}
+/* one pair picked (tap a name or a mark): its mark grows, the others step back */
+.pt-stage.has-on .pt-dot{opacity:.45}
+.pt-stage.has-on .pt-dot.on{opacity:1;transform:scale(1.7)}
+.pt.on i{transform:scale(1.5)}
+/* arrival: marks, lines and names come in one by one (site.js sets --d on each, .4s apart) */
+html.js .pt-dot{transform:scale(0)}
+html.js .pt-dot.in{transform:scale(1);animation:dotIn .5s var(--ease) backwards;animation-delay:var(--d,0s)}
+.pt-dot::after{content:"";position:absolute;inset:-16px}
+@keyframes dotIn{from{transform:scale(0)}to{transform:scale(1)}}
+html.js .pt-lines g{opacity:0}
+html.js .pt-lines g.in{animation:lineIn .6s ease-out both;animation-delay:var(--d,0s)}
+@keyframes lineIn{from{opacity:0}to{opacity:1}}
+/* side names need room: from 1024 to 1279px wide the stage is too short and the names ran into each other, so the list stays until 1280px */
+@media (min-width:1280px){
+  .pt-stage{aspect-ratio:var(--stage-ratio,3.065)}
+  .pt-pic{position:absolute;left:var(--side);right:var(--side);top:0;bottom:0;aspect-ratio:auto;border-radius:0;overflow:visible;background:none}
+  /* the picture melts into the page tone at both edges: the names sit on that fade, never on a card */
+  .pt-pic::before,.pt-pic::after{content:"";position:absolute;top:0;bottom:0;width:16%;pointer-events:none;z-index:1}
+  .pt-pic::before{left:-1px;background:linear-gradient(to right,var(--tone,#dcdad5),rgba(var(--tone-rgb,220,218,213),0))}
+  .pt-pic::after{right:-1px;background:linear-gradient(to left,var(--tone,#dcdad5),rgba(var(--tone-rgb,220,218,213),0))}
+  .pt-canvas::before,.pt-canvas::after{content:"";position:absolute;left:0;right:0;height:9%;pointer-events:none;z-index:1}
+  .pt-canvas::before{top:-1px;background:linear-gradient(to bottom,var(--tone,#dcdad5),rgba(var(--tone-rgb,220,218,213),0))}
+  .pt-canvas::after{bottom:-1px;background:linear-gradient(to top,var(--tone,#dcdad5),rgba(var(--tone-rgb,220,218,213),0))}
+  .pt-lines{display:block;z-index:2}
+  .pt-dot{z-index:3}
+  .pts{position:static;margin:0;border:0}
+  .pt{position:absolute;top:var(--ly);width:var(--side);border-top:1px solid rgba(20,17,15,.55)}
+  .pt.l{left:0}
+  .pt.r{right:0}
+  .pt button{display:block;padding:10px 14px 0 0;min-height:0;cursor:default}
+  .pt.r button{padding:10px 0 0 14px}
+  .pt i{display:none}
+  .pt span{font-size:clamp(14px,1.08vw,16px);margin-top:6px}
+}
+
+/* ---------- 4 · how it works: three numbered rows with a straight rule, one picture beside them ---------- */
+.sv-how{background:var(--paper);padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,112px)}
+.how-grid{max-width:1200px;margin:clamp(28px,3.6vw,52px) auto 0}
+.how-pic{position:relative;aspect-ratio:16 / 9;border-radius:12px;overflow:hidden;background:#d9d2c6;margin:0}
+.how-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.how-cap{font-family:"Inter",sans-serif;font-weight:400;font-size:13px;line-height:1.45;opacity:.72;margin-top:10px}
+.nrows{margin-top:22px;border-bottom:1px solid var(--rule)}
+.nrow{display:grid;grid:auto / 44px 1fr;border-top:1px solid var(--rule);padding:22px 0}
+.nrow-n{font-family:"Inter",sans-serif;font-weight:300;font-size:30px;line-height:1}
+.nrow h3{font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(24px,2.2vw,32px);line-height:1.08;letter-spacing:-.025em}
+.nrow p{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(17px,1.4vw,20px);line-height:1.45;margin-top:8px;max-width:30em}
+@media (min-width:900px){
+  .how-grid{display:grid;grid-template-columns:5fr 6fr;column-gap:clamp(36px,5vw,80px);align-items:start}
+  .how-pic{aspect-ratio:4 / 3.4}
+  .nrows{margin-top:0}
+  .nrow{grid:auto / 76px 1fr;padding:26px 0}
+  .nrow-n{font-size:clamp(36px,3.6vw,56px)}
+  .how-grid.no-pic{display:block}
+  .how-grid.no-pic .nrow{grid:auto / 25% 1fr}
+}
+
+/* ---------- 5 · one or two customers, on a dark panel as on the home page ---------- */
+.sv-review{padding:clamp(72px,8vw,112px) 0 clamp(64px,7vw,100px)}
+.sv-review .quote{margin-top:clamp(18px,2vw,28px)}
+.sv-review .quote + .quote{border-top:1px solid var(--rule-dark);padding-top:clamp(24px,2.6vw,36px);margin-top:clamp(24px,2.6vw,36px)}
+.sv-review .more{margin-top:clamp(18px,2vw,28px)}
+
+/* ---------- 6 · good to know (label left, body right, hairlines), then this page's own questions ---------- */
+.sv-know{background:var(--pale);padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,112px)}
+.krows{margin-top:clamp(24px,3vw,44px);border-bottom:1px solid rgba(20,17,15,.2)}
+.krow{border-top:1px solid rgba(20,17,15,.2);padding:20px 0}
+.krow h3{font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(21px,1.9vw,27px);line-height:1.1;letter-spacing:-.02em}
+.krow p{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin-top:8px;max-width:32em}
+@media (min-width:1024px){
+  .krow{display:grid;grid:auto / 2fr 3fr;column-gap:40px;align-items:baseline;padding:24px 0}
+  .krow p{margin-top:0}
+}
+.sv-know .faq{padding:clamp(56px,6vw,88px) 0 0}

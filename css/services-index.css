@@ -1,0 +1,22 @@
+/* The services index (/services/): seven compact rows, each a link to its page. */
+.svx-top{position:relative;background:linear-gradient(180deg,#a4bbd0 0%,#cfd9e0 56%,var(--paper) 100%);padding:calc(var(--nav) + clamp(36px,7vw,96px)) 0 clamp(28px,4vw,56px)}
+.svx-top-in{max-width:1200px;margin:0 auto;animation:openIn .7s var(--ease) .15s both}
+@keyframes openIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.svx-h1{font-family:"Roboto Condensed",sans-serif;font-weight:900;letter-spacing:-.015em;line-height:.98;font-size:clamp(38px,5.4vw,84px);text-wrap:balance;max-width:12em}
+.svx-say{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(17px,1.5vw,22px);line-height:1.45;margin-top:16px;max-width:30em}
+.svx{background:var(--paper);padding:0 0 clamp(64px,8vw,112px)}
+.svx-list{max-width:1200px;margin:0 auto;border-bottom:1px solid var(--rule)}
+.svx-row{border-top:1px solid var(--rule)}
+.svx-row a{display:grid;grid:auto / 64px 1fr 20px;column-gap:16px;align-items:center;padding:14px 0;min-height:92px;text-decoration:none}
+.svx-row img{width:64px;height:64px;object-fit:contain;transition:transform .4s var(--ease)}
+.svx-row h2{font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(24px,3vw,44px);letter-spacing:-.02em;line-height:1.05}
+.svx-row p{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(16px,1.4vw,20px);line-height:1.4;margin-top:4px}
+.svx-row svg{width:20px;height:20px;color:var(--orange);transition:transform .4s var(--ease)}
+@media (hover:hover){.svx-row a:hover img{transform:translateY(-4px)}.svx-row a:hover svg{transform:translateX(5px)}}
+@media (min-width:900px){
+  .svx-row a{grid:auto / 96px 5fr 6fr 24px;column-gap:clamp(20px,3vw,44px);padding:18px 0;min-height:132px}
+  .svx-row img{width:96px;height:96px}
+  .svx-w{display:contents}
+  .svx-row p{margin-top:0}
+  .svx-row svg{width:24px;height:24px}
+}

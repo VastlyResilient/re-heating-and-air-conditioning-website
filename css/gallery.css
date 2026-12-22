@@ -1,0 +1,107 @@
+/* Work gallery (/gallery/). Loaded after site.css. Only R&E's own photos, in the site's tile language (12px corners, 6px gaps).
+   The photos are small phone shots, so no tile is ever wider than about 400px and the larger view is capped per photo. */
+
+/* ---------- 1 · opening and the picker ---------- */
+.gl-top{position:relative;background:linear-gradient(180deg,#a4bbd0 0%,#cfd9e0 52%,var(--paper) 100%);padding:calc(var(--nav) + clamp(26px,5vw,72px)) 0 0}
+.gl-top-in{max-width:1200px;margin:0 auto;animation:glIn .7s var(--ease) .15s both}
+@keyframes glIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.crumb{display:flex;align-items:center;gap:8px;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:14px;line-height:1.5;letter-spacing:.02em;margin:0 0 6px -2px}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 2px;text-decoration:underline;text-decoration-color:rgba(0,0,0,.3);text-underline-offset:4px;opacity:.72}
+.crumb span{opacity:.72}
+.crumb i{width:7px;height:7px;background:var(--orange);flex:none}
+.gl-h1{font-family:"Roboto Condensed",sans-serif;font-weight:900;letter-spacing:-.015em;line-height:.98;font-size:clamp(38px,5.4vw,84px);text-wrap:balance;max-width:13em}
+.gl-say{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(17px,1.5vw,22px);line-height:1.45;margin-top:16px;max-width:32em}
+
+/* the picker: text with a rule, never pills. Equal cells: two by two on phones, four across from 768px. */
+.gp{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(28px,3.6vw,52px)}
+.gp-tab{position:relative;--pl:0px;min-height:64px;margin:0;background:none;border:0;border-top:1px solid rgba(20,17,15,.28);border-radius:0;padding:12px 8px 12px var(--pl);text-align:left;cursor:pointer;color:var(--ink);opacity:.6;transition:opacity .3s;-webkit-tap-highlight-color:transparent}
+.gp-tab:nth-child(even){--pl:14px;border-left:1px solid rgba(20,17,15,.28)}
+.gp-tab::before{content:"";position:absolute;left:var(--pl);top:-2px;width:30px;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
+.gp-tab b{display:block;font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(18px,1.7vw,24px);line-height:1.08;letter-spacing:-.02em}
+.gp-tab span{display:block;font-family:"Inter",sans-serif;font-weight:400;font-size:13px;line-height:1.3;letter-spacing:.01em;opacity:.8;margin-top:4px}
+.gp-tab[aria-pressed="true"]{opacity:1}
+.gp-tab[aria-pressed="true"]::before{transform:scaleX(1)}
+@media (hover:hover){.gp-tab:hover{opacity:1}}
+@media (min-width:768px){
+  .gp{grid-template-columns:repeat(4,1fr)}
+  .gp-tab{padding:14px 12px 14px var(--pl)}
+  .gp-tab:nth-child(even){--pl:0px;border-left:0}
+  .gp-tab + .gp-tab{--pl:clamp(12px,1.4vw,20px);border-left:1px solid rgba(20,17,15,.28)}
+}
+html:not(.js) .gp{display:none}
+
+/* ---------- 2 · the kinds ---------- */
+.gl-stage{background:var(--paper);padding:clamp(22px,3vw,40px) 0 clamp(64px,8vw,112px)}
+html.js .gk:not(.on){display:none}
+html:not(.js) .gk + .gk{margin-top:72px}
+/* the picker already shows the kind's name, so with script the heading is kept for screen readers and search only */
+html.js .gk-head .h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gk-say{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(20px,2.3vw,34px);line-height:1.3;letter-spacing:-.02em;max-width:24em}
+html:not(.js) .gk-say{margin-top:12px}
+.gk-grid{margin-top:clamp(22px,3vw,44px)}
+.gi{margin:0}
+.gi + .gi{margin-top:30px}
+.gi figcaption{padding:12px 2px 0}
+.gi-open{display:block;width:100%;margin:0;padding:0;border:0;border-radius:12px;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.gi-pic{display:block;position:relative;aspect-ratio:4 / 3;border-radius:12px;overflow:hidden;background:#d9d2c6}
+.gi-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+@media (hover:hover){.gi-open:hover img{transform:scale(1.035)}}
+.gi h3{font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(19px,1.7vw,24px);line-height:1.1;letter-spacing:-.02em}
+.gi figcaption p{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(15px,1.2vw,17px);line-height:1.48;margin-top:7px}
+/* the one text cell (the last kind): plain words on the page, a hairline above, one link */
+.gi-note{border-top:1px solid var(--rule);padding-top:14px}
+.gi-note p{font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(20px,1.9vw,27px);line-height:1.1;letter-spacing:-.02em;max-width:14em}
+.gi-note .more{margin-top:6px}
+@media (min-width:640px){
+  .gk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,44px) 6px}
+  .gk[data-n="4"] .gk-grid{grid-template-columns:repeat(2,1fr)}
+  .gi{--d:calc(var(--i) * .12s)}
+  .gi + .gi{margin-top:0}
+  .gi figcaption{padding:14px 20px 0 2px}
+  .gi-note{margin:0 20px 0 2px;align-self:start}
+}
+@media (min-width:1024px){
+  .gk[data-n="4"] .gk-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* arrival: each photo of the shown kind fades up as it arrives and its picture wipes open with it (site.js adds .in to .rv).
+   Choosing another kind moves .rv to that kind (gallery.js), so it plays there. Timed, never tied to the scroll position. */
+html.js .gi.rv .gi-pic{clip-path:inset(0 0 100% 0 round 12px)}
+html.js .gi.rv.in .gi-pic{animation:picIn .9s var(--lift) both;animation-delay:var(--d,0s)}
+
+/* ---------- 3 · the ask: one question per kind, in the closing ---------- */
+.gl-ask{display:none}
+.gl-ask.on{display:block}
+html.js .gl-ask.on{animation:fadeUp .5s var(--ease) both}
+
+/* ---------- the larger view ---------- */
+.lb{position:fixed;inset:0;z-index:54;background:var(--dark);color:var(--cream);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.lb[hidden]{display:none}
+.lb.show{animation:lbIn .28s ease-out both}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+html.lb-open,html.lb-open body{overflow:hidden}
+.lb-in{box-sizing:border-box;min-height:100%;max-width:1328px;margin:0 auto;display:flex;flex-direction:column;padding:calc(var(--nav) + 8px) var(--g) 24px}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lb-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;font-family:"Inter",sans-serif;font-weight:400;font-size:15px;color:var(--cream);text-decoration:underline;text-decoration-color:rgba(232,228,223,.4);text-underline-offset:5px}
+.lb-back svg{width:16px;height:16px;color:var(--orange);transform:rotate(180deg);flex:none}
+.lb-pos{font-family:"Inter",sans-serif;font-weight:400;font-size:13px;letter-spacing:.01em;color:rgba(255,255,255,.62)}
+.lb-fig{margin:auto 0;padding:18px 0}
+.lb-pic img{display:block;width:100%;max-width:calc(var(--w,1056) * .68px);height:auto;max-height:64svh;object-fit:contain;object-position:0 50%;border-radius:12px}
+.lb-fig figcaption{margin-top:18px}
+@media (max-width:639px){.lb-pic{margin:0 -16px}}   /* phones: the photo reaches closer to the screen edges than it does in the page */
+.lb-fig h2{font-family:"Roboto Condensed",sans-serif;font-weight:900;font-size:clamp(26px,2.8vw,42px);line-height:1.04;letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.lb-fig figcaption p{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:rgba(232,228,223,.86);margin-top:12px;max-width:30em}
+.lb.swap .lb-pic img{animation:lbPic .45s var(--ease) both}
+.lb.swap .lb-fig figcaption{animation:fadeUp .45s var(--ease) .08s both}
+@keyframes lbPic{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+.lb-nav{display:flex;gap:10px}
+.lb-nav button{width:52px;height:48px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule-dark);border-radius:10px;background:none;color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lb-nav svg{width:18px;height:18px}
+.lb-nav button:first-child svg{transform:rotate(180deg)}
+@media (hover:hover){.lb-nav button:hover{border-color:rgba(255,255,255,.55)}}
+@media (min-width:900px){
+  .lb-fig{display:grid;grid-template-columns:auto minmax(280px,1fr);column-gap:clamp(36px,5vw,72px);align-items:center}
+  .lb-pic img{width:auto;max-width:min(calc(var(--w,1056) * .68px),56vw);max-height:66svh}
+  .lb-fig figcaption{margin-top:0}
+  .lb-nav{justify-content:flex-end}
+}

@@ -1,0 +1,25 @@
+/* Contact (/contact/). Loaded after site.css and service.css (the opening is the service pages' own: .sv-open, .crumb,
+   .sv-h1, .sv-value). Two parts only: the opening with the three facts, then the closing line with the 3-field form. */
+
+/* the crumb's "Home" is a short word: keep it a 44px target */
+.crumb a{min-width:44px}
+
+/* ---------- 1 · opening: hours, the company's own emergency line and the address as hairline rows under Call and Book ---------- */
+.ct-facts{margin-top:24px;max-width:33em;border-bottom:1px solid rgba(20,17,15,.24)}
+.ct-facts > div{border-top:1px solid rgba(20,17,15,.24);padding:11px 0 12px}
+.ct-facts dt{font-family:"Inter",sans-serif;font-weight:400;font-size:13px;line-height:1.4;letter-spacing:.01em;opacity:.78;display:flex;align-items:center;gap:9px}
+.ct-facts dt::before{content:"";width:7px;height:7px;background:var(--orange);flex:none}
+.ct-facts dd{font-family:"Inter",sans-serif;font-weight:300;font-size:17px;line-height:1.45;margin-top:3px}
+.ct-facts .ct-map{display:flex;width:fit-content;margin-top:0;font-size:16px}
+.ct-facts > div:last-child{padding-bottom:2px}
+@media (min-width:480px){
+  .ct-facts > div{display:grid;grid:auto / 132px 1fr;column-gap:16px;align-items:baseline}
+  .ct-facts dd{margin-top:0}
+}
+@media (min-width:1024px){
+  .ct-facts{margin-top:30px}
+  .ct-facts dd{font-size:clamp(16px,1.25vw,18px)}
+}
+
+/* ---------- 2 · closing: the line introduces the form; no second Call and Book pair on this page ---------- */
+.ct-close .lead{margin-top:clamp(22px,2.6vw,34px)}

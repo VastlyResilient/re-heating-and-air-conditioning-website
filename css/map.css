@@ -1,0 +1,29 @@
+/* The service-area map (home page section and the service-area page). Mechanics from the studio's service-map snippet:
+   an unlit and a lit photo, with the outline, pins and town names as live SVG text over them. Sizes inside the SVG are in the
+   picture's own pixel grid; --k (set by the build) is that grid's width / 1200, so labels look the same whatever size the picture is. The sequence is played once by map.js when the map is about 45% on screen. */
+.area{background:var(--mist);padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,120px)}
+.area-in{max-width:1320px;margin:0 auto}
+.area .h2 span{display:block}
+.area .more{margin-top:18px}
+.area-map{margin-top:28px}
+@media (min-width:1024px){
+  .area-in{display:grid;grid-template-columns:1fr 1.3fr;column-gap:clamp(40px,5vw,84px);align-items:center}
+  .area .h2{font-size:clamp(26px,2.75vw,42px)}
+  .area .h2 span{white-space:nowrap}
+  .area-map{margin-top:0}
+}
+.amap{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#0d0f12}
+.amap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.amap svg{position:absolute;inset:0;width:100%;height:100%}
+.am-line{fill:none;stroke:#fff;stroke-width:calc(3px * var(--k,1));stroke-dasharray:calc(12px * var(--k,1)) calc(8px * var(--k,1));stroke-linejoin:round}
+.am-trace{stroke-dasharray:1;stroke-dashoffset:0}
+.amap .pin .dot{fill:var(--orange);stroke:#fff;stroke-width:calc(2px * var(--k,1))}
+.amap .pin .halo{fill:rgba(232,112,31,.3)}
+.amap text{font-family:"Inter",sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(10,10,10,.82);stroke-linejoin:round}
+.amap .pin text{font-size:calc(27px * var(--k,1));font-weight:500;stroke-width:calc(6px * var(--k,1))}
+.am-minor circle{fill:#fff}
+.am-minor text{font-size:calc(19px * var(--k,1));stroke-width:calc(5px * var(--k,1));fill:rgba(255,255,255,.88)}
+/* before the sequence plays (script on): unlit photo, no outline, no pins */
+.js .amap:not(.on) .am-lit,.js .amap:not(.on) .pin,.js .amap:not(.on) .am-minor{opacity:0}
+.js .amap:not(.on) .am-trace{stroke-dashoffset:1}
+@media (max-width:809px){.amap .pin text{font-size:calc(46px * var(--k,1));stroke-width:calc(9px * var(--k,1))}.am-minor text{display:none}.amap .pin .dot{r:calc(11px * var(--k,1))}.amap .pin .halo{r:calc(30px * var(--k,1))}.am-minor circle{r:calc(6px * var(--k,1))}.am-line{stroke-width:calc(5px * var(--k,1))}}
